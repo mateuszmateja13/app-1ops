@@ -1,0 +1,17 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Cena Portal 2') {
+            steps {
+                script {
+                    // returnStdout zwraca wyjscie skryptu jako tekst; trim() usuwa koncowy znak nowej linii
+                    def cena = powershell(returnStdout: true, script: './steam/cena.ps1').trim()
+
+                    currentBuild.displayName = "#${env.BUILD_NUMBER} Portal 2 ${cena}"
+                    echo "Cena Portal 2: ${cena}"
+                }
+            }
+        }
+    }
+}
